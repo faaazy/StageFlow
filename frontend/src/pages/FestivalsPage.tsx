@@ -1,8 +1,9 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { createFestival, getMyFestivals } from "../api/festivalsApi";
+import { useQuery } from "@tanstack/react-query";
+import { getMyFestivals } from "../api/festivalsApi";
 import { FestivalStatusLabel } from "../components/FestivalStatusLabel";
 import { StatusAlert } from "../components/StatusAlert";
 import { formatDate } from "../utils/formatTime";
+import { CreateFestivalForm } from "../components/CreateFestivalForm";
 
 const columnsClassName =
   "sm:grid-cols-[minmax(0,2fr)_minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]";
@@ -10,28 +11,10 @@ const columnsClassName =
 const skeletonRows = [0, 1, 2];
 
 export function FestivalsPage() {
-  const queryClient = useQueryClient();
-
   const { data, error, isError, isPending } = useQuery({
     queryKey: ["festivals", "mine"],
     queryFn: getMyFestivals,
   });
-
-  const mutation = useMutation({
-    mutationFn: createFestival,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["festivals"] }),
-  });
-
-  const createFestivalBtnHandler = () => {
-    mutation.mutate({
-      name: "Test festival",
-      description: null,
-      location: "Tallinn",
-      startDate: "2027-06-15T10:00:00Z",
-      endDate: "2027-06-15T13:00:00Z",
-      timeZone: "Europe/Tallinn",
-    });
-  };
 
   const festivalCount = data?.length ?? 0;
 
@@ -50,6 +33,8 @@ export function FestivalsPage() {
           </p>
         )}
       </div>
+
+      <CreateFestivalForm />
 
       <section aria-label="Festivals" aria-busy={isPending}>
         {isPending && (
@@ -129,15 +114,6 @@ export function FestivalsPage() {
           </div>
         )}
       </section>
-
-      <button
-        onClick={createFestivalBtnHandler}
-        className="mt-5 border border-border px-3"
-        disabled={mutation.isPending}
-      >
-        Create new test festival
-      </button>
-      {mutation.isError && <p>{mutation.error?.message}</p>}
     </div>
   );
 }

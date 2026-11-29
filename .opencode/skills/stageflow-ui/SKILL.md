@@ -155,6 +155,7 @@ description: Visual style guide for the StageFlow frontend (React + Tailwind v4)
 Эти страницы пока не реализованы. Когда страница создаётся, применяй паттерны ниже вместе с шаблоном страницы с данными.
 
 Образцы: `FestivalsPage` (таблица), `FestivalStatusLabel` (метка статуса), `StatusAlert` (общий блок сообщения).
+Образец формы: `CreateFestivalForm` (карточка с сеткой полей, textarea, кнопка справа); новые константы в `formStyles.ts`: `textareaClassName`, `primaryButtonInlineClassName`.
 
 **Шапка страницы.** Над `h1` строка-хлебные крошки 14px `text-muted` («Festivals / Open Air 2026»). Справа от `h1` действия (основная кнопка `h-10 px-4` и вторичная); на узком экране переносятся под заголовок.
 
