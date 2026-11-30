@@ -1,5 +1,4 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useState, type SubmitEvent } from "react";
 import { createFestival } from "../api/festivalsApi";
 import { StatusAlert } from "./StatusAlert";
 import {
@@ -8,14 +7,30 @@ import {
   primaryButtonInlineClassName,
   textareaClassName,
 } from "./formStyles";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  createFestivalSchema,
+  type CreateFestivalFormValues,
+} from "../schemas/festivalSchema";
 
 export function CreateFestivalForm() {
-  const [name, setName] = useState<string>("");
-  const [location, setLocation] = useState<string>("");
-  const [description, setDescription] = useState<string>("");
-  const [startDate, setStartDate] = useState<string>("");
-  const [endDate, setEndDate] = useState<string>("");
-  const [timeZone, setTimeZone] = useState<string>("Europe/Tallinn");
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm<CreateFestivalFormValues>({
+    resolver: zodResolver(createFestivalSchema),
+    defaultValues: {
+      name: "",
+      description: "",
+      location: "",
+      startDate: "",
+      endDate: "",
+      timeZone: "Europe/Tallinn",
+    },
+  });
 
   const queryClient = useQueryClient();
 
@@ -24,27 +39,18 @@ export function CreateFestivalForm() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["festivals"] }),
   });
 
-  const createFestivalFormHandler = (e: SubmitEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
+  const submitFestival = (values: CreateFestivalFormValues) => {
     mutation.mutate(
       {
-        name,
-        description: description.trim() === "" ? null : description,
-        startDate: `${startDate}T00:00:00Z`,
-        endDate: `${endDate}T23:59:59Z`,
-        location,
-        timeZone,
+        name: values.name,
+        description:
+          values.description.trim() === "" ? null : values.description,
+        startDate: `${values.startDate}T00:00:00Z`,
+        endDate: `${values.endDate}T23:59:59Z`,
+        location: values.location,
+        timeZone: values.timeZone,
       },
-      {
-        onSuccess: () => {
-          setName("");
-          setLocation("");
-          setDescription("");
-          setStartDate("");
-          setEndDate("");
-        },
-      },
+      { onSuccess: () => reset() },
     );
   };
 
@@ -56,7 +62,8 @@ export function CreateFestivalForm() {
       </p>
 
       <form
-        onSubmit={createFestivalFormHandler}
+        onSubmit={handleSubmit(submitFestival)}
+        noValidate
         className="mt-5 grid gap-4 sm:grid-cols-2"
       >
         <div className="min-w-0">
@@ -64,13 +71,16 @@ export function CreateFestivalForm() {
             Name
           </label>
           <input
-            required
             type="text"
             id="name"
             className={inputClassName}
-            value={name}
-            onChange={(e) => setName(e.target.value)}
+            {...register("name")}
           />
+          {errors.name && (
+            <p className="mt-1 text-[13px] text-conflict">
+              {errors.name.message}
+            </p>
+          )}
         </div>
 
         <div className="min-w-0">
@@ -80,11 +90,14 @@ export function CreateFestivalForm() {
           <input
             type="text"
             id="location"
-            required
             className={inputClassName}
-            value={location}
-            onChange={(e) => setLocation(e.target.value)}
+            {...register("location")}
           />
+          {errors.location && (
+            <p className="mt-1 text-[13px] text-conflict">
+              {errors.location.message}
+            </p>
+          )}
         </div>
 
         <div className="min-w-0 sm:col-span-2">
@@ -97,8 +110,7 @@ export function CreateFestivalForm() {
           <textarea
             id="description"
             className={textareaClassName}
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
+            {...register("description")}
           />
         </div>
 
@@ -107,14 +119,17 @@ export function CreateFestivalForm() {
             Start date
           </label>
           <input
-            required
             type="date"
             id="startDate"
             placeholder="2027-01-01"
             className={`${inputClassName} scheme-light dark:scheme-dark`}
-            value={startDate}
-            onChange={(e) => setStartDate(e.target.value)}
+            {...register("startDate")}
           />
+          {errors.startDate && (
+            <p className="mt-1 text-[13px] text-conflict">
+              {errors.startDate.message}
+            </p>
+          )}
         </div>
 
         <div className="min-w-0">
@@ -122,14 +137,17 @@ export function CreateFestivalForm() {
             End date
           </label>
           <input
-            required
             type="date"
             id="endDate"
             placeholder="2027-01-01"
             className={`${inputClassName} scheme-light dark:scheme-dark`}
-            value={endDate}
-            onChange={(e) => setEndDate(e.target.value)}
+            {...register("endDate")}
           />
+          {errors.endDate && (
+            <p className="mt-1 text-[13px] text-conflict">
+              {errors.endDate.message}
+            </p>
+          )}
         </div>
 
         <div className="min-w-0">
@@ -141,9 +159,13 @@ export function CreateFestivalForm() {
             id="timeZone"
             placeholder="Europe/Tallinn"
             className={inputClassName}
-            value={timeZone}
-            onChange={(e) => setTimeZone(e.target.value)}
+            {...register("timeZone")}
           />
+          {errors.timeZone && (
+            <p className="mt-1 text-[13px] text-conflict">
+              {errors.timeZone.message}
+            </p>
+          )}
         </div>
 
         <div className="flex min-w-0 justify-end sm:items-end sm:justify-self-end">
