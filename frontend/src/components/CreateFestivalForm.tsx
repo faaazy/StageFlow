@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createFestival } from "../api/festivalsApi";
 import { StatusAlert } from "./StatusAlert";
+import { FieldError } from "./FieldError";
 import {
   inputClassName,
   labelClassName,
@@ -13,6 +14,7 @@ import {
   createFestivalSchema,
   type CreateFestivalFormValues,
 } from "../schemas/festivalSchema";
+import { zonedDateToUtcIso } from "../utils/zonedTime";
 
 export function CreateFestivalForm() {
   const {
@@ -45,8 +47,12 @@ export function CreateFestivalForm() {
         name: values.name,
         description:
           values.description.trim() === "" ? null : values.description,
-        startDate: `${values.startDate}T00:00:00Z`,
-        endDate: `${values.endDate}T23:59:59Z`,
+        startDate: zonedDateToUtcIso(
+          values.startDate,
+          values.timeZone,
+          "start",
+        ),
+        endDate: zonedDateToUtcIso(values.endDate, values.timeZone, "end"),
         location: values.location,
         timeZone: values.timeZone,
       },
@@ -74,13 +80,11 @@ export function CreateFestivalForm() {
             type="text"
             id="name"
             className={inputClassName}
+            aria-invalid={errors.name ? "true" : undefined}
+            aria-describedby={errors.name ? "name-error" : undefined}
             {...register("name")}
           />
-          {errors.name && (
-            <p className="mt-1 text-[13px] text-conflict">
-              {errors.name.message}
-            </p>
-          )}
+          <FieldError id="name-error" message={errors.name?.message} />
         </div>
 
         <div className="min-w-0">
@@ -91,18 +95,16 @@ export function CreateFestivalForm() {
             type="text"
             id="location"
             className={inputClassName}
+            aria-invalid={errors.location ? "true" : undefined}
+            aria-describedby={errors.location ? "location-error" : undefined}
             {...register("location")}
           />
-          {errors.location && (
-            <p className="mt-1 text-[13px] text-conflict">
-              {errors.location.message}
-            </p>
-          )}
+          <FieldError id="location-error" message={errors.location?.message} />
         </div>
 
         <div className="min-w-0 sm:col-span-2">
           <label htmlFor="description" className={labelClassName}>
-            Description{" "}
+            Description
             <span className="float-right text-[13px] font-normal text-muted/70">
               Optional
             </span>
@@ -123,13 +125,14 @@ export function CreateFestivalForm() {
             id="startDate"
             placeholder="2027-01-01"
             className={`${inputClassName} scheme-light dark:scheme-dark`}
+            aria-invalid={errors.startDate ? "true" : undefined}
+            aria-describedby={errors.startDate ? "startDate-error" : undefined}
             {...register("startDate")}
           />
-          {errors.startDate && (
-            <p className="mt-1 text-[13px] text-conflict">
-              {errors.startDate.message}
-            </p>
-          )}
+          <FieldError
+            id="startDate-error"
+            message={errors.startDate?.message}
+          />
         </div>
 
         <div className="min-w-0">
@@ -141,13 +144,11 @@ export function CreateFestivalForm() {
             id="endDate"
             placeholder="2027-01-01"
             className={`${inputClassName} scheme-light dark:scheme-dark`}
+            aria-invalid={errors.endDate ? "true" : undefined}
+            aria-describedby={errors.endDate ? "endDate-error" : undefined}
             {...register("endDate")}
           />
-          {errors.endDate && (
-            <p className="mt-1 text-[13px] text-conflict">
-              {errors.endDate.message}
-            </p>
-          )}
+          <FieldError id="endDate-error" message={errors.endDate?.message} />
         </div>
 
         <div className="min-w-0">
@@ -159,13 +160,11 @@ export function CreateFestivalForm() {
             id="timeZone"
             placeholder="Europe/Tallinn"
             className={inputClassName}
+            aria-invalid={errors.timeZone ? "true" : undefined}
+            aria-describedby={errors.timeZone ? "timeZone-error" : undefined}
             {...register("timeZone")}
           />
-          {errors.timeZone && (
-            <p className="mt-1 text-[13px] text-conflict">
-              {errors.timeZone.message}
-            </p>
-          )}
+          <FieldError id="timeZone-error" message={errors.timeZone?.message} />
         </div>
 
         <div className="flex min-w-0 justify-end sm:items-end sm:justify-self-end">

@@ -155,7 +155,7 @@ description: Visual style guide for the StageFlow frontend (React + Tailwind v4)
 Эти страницы пока не реализованы. Когда страница создаётся, применяй паттерны ниже вместе с шаблоном страницы с данными.
 
 Образцы: `FestivalsPage` (таблица), `FestivalStatusLabel` (метка статуса), `StatusAlert` (общий блок сообщения).
-Образец формы: `CreateFestivalForm` (карточка с сеткой полей, textarea, кнопка справа); новые константы в `formStyles.ts`: `textareaClassName`, `primaryButtonInlineClassName`.
+Образец формы: `CreateFestivalForm` (карточка с сеткой полей, textarea, кнопка справа); новые константы в `formStyles.ts`: `textareaClassName`, `primaryButtonInlineClassName`. Ошибки валидации под полями рендерит общий компонент `FieldError` (`src/components/FieldError.tsx`): `<p id="X-error">` с классами `mt-1 flex items-start gap-1.5 text-[13px] text-conflict`, декоративная иконка lucide `CircleAlert` 14px (`aria-hidden`, `shrink-0`, `mt-[2px]`) и текст в `<span>`; цвет не единственный признак ошибки. Поле при ошибке получает пару `aria-invalid={errors.X ? "true" : undefined}` и `aria-describedby={errors.X ? "X-error" : undefined}`, а `inputClassName`/`textareaClassName` содержат `aria-invalid:border-conflict aria-invalid:focus-visible:ring-conflict` для красной подсветки невалидного поля.
 
 **Шапка страницы.** Над `h1` строка-хлебные крошки 14px `text-muted` («Festivals / Open Air 2026»). Справа от `h1` действия (основная кнопка `h-10 px-4` и вторичная); на узком экране переносятся под заголовок.
 
