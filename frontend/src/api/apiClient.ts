@@ -1,5 +1,11 @@
 import { getToken } from "../auth/tokenStorage";
 
+let onUnauthorized: (() => void) | null = null;
+
+export function setUnauthorizedHandler(handler: (() => void) | null) {
+  onUnauthorized = handler;
+}
+
 export async function apiFetch(
   path: string,
   options: RequestInit = {},
@@ -13,5 +19,11 @@ export async function apiFetch(
     headers.set("Authorization", `Bearer ${token}`);
   }
 
-  return fetch(finalPath, { ...options, headers });
+  const res = await fetch(finalPath, { ...options, headers });
+
+  if (res.status === 401 && token) {
+    onUnauthorized?.();
+  }
+
+  return res;
 }
