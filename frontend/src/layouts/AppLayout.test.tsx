@@ -4,6 +4,7 @@ import { createMemoryRouter, RouterProvider } from "react-router-dom";
 import { AppLayout } from "./AppLayout";
 import { AuthProvider } from "../auth/AuthContext";
 import { ThemeProvider } from "../theme/ThemeContext";
+import { renderWithQueryClient } from "../test/test-utils";
 
 afterEach(() => cleanup());
 afterEach(() => localStorage.clear());
@@ -26,12 +27,10 @@ describe("AppLayout", () => {
       { initialEntries: ["/schedule"] },
     );
 
-    render(
-      <ThemeProvider>
-        <AuthProvider>
-          <RouterProvider router={router} />
-        </AuthProvider>
-      </ThemeProvider>,
+    renderWithQueryClient(
+      <AuthProvider>
+        <ThemeProvider>...</ThemeProvider>
+      </AuthProvider>,
     );
 
     expect(

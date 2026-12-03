@@ -2,8 +2,11 @@ import { useEffect, useState, type ReactNode } from "react";
 import { clearToken, getToken, setToken } from "./tokenStorage";
 import { AuthContext } from "./useAuth";
 import { setUnauthorizedHandler } from "../api/apiClient";
+import { useQueryClient } from "@tanstack/react-query";
 
 export function AuthProvider({ children }: { children: ReactNode }) {
+  const queryClient = useQueryClient();
+
   const [isAuthenticated, setIsAuthenticated] = useState(
     () => getToken() !== null,
   );
@@ -12,10 +15,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUnauthorizedHandler(() => {
       clearToken();
       setIsAuthenticated(false);
+      queryClient.clear();
     });
 
     return () => setUnauthorizedHandler(null);
-  }, []);
+  }, [queryClient]);
 
   function signIn(token: string) {
     setToken(token);
@@ -27,6 +31,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     clearToken();
 
     setIsAuthenticated(false);
+    queryClient.clear();
   }
 
   return (
