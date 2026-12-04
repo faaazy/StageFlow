@@ -4,6 +4,7 @@ import { FestivalStatusLabel } from "../components/FestivalStatusLabel";
 import { StatusAlert } from "../components/StatusAlert";
 import { formatDate } from "../utils/formatTime";
 import { CreateFestivalForm } from "../components/CreateFestivalForm";
+import { Link } from "react-router-dom";
 
 const columnsClassName =
   "sm:grid-cols-[minmax(0,2fr)_minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]";
@@ -90,11 +91,12 @@ export function FestivalsPage() {
                     key={festival.id}
                     className={`grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1 px-5 py-4 transition-colors hover:bg-[color-mix(in_srgb,var(--text)_6%,var(--surface))] sm:items-center ${columnsClassName}`}
                   >
-                    <p
+                    <Link
+                      to={`/organizer/festivals/${festival.id}`}
                       className={`col-start-1 row-start-1 min-w-0 truncate font-semibold ${textClassName} ${festival.status === "Cancelled" ? "line-through" : ""}`}
                     >
                       {festival.name}
-                    </p>
+                    </Link>
                     <div className="col-start-2 row-start-1 sm:col-start-4">
                       <FestivalStatusLabel status={festival.status} />
                     </div>
