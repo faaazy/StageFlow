@@ -1,6 +1,6 @@
 import { apiFetch } from "./apiClient";
 
-// GET type
+// FESTIVAL type
 export type Festival = {
   id: string;
   organizerId: string;

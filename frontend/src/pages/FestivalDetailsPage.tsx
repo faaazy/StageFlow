@@ -6,6 +6,7 @@ import { FestivalStatusStepper } from "../components/FestivalStatusStepper";
 import { StatusAlert } from "../components/StatusAlert";
 import { formatDate } from "../utils/formatTime";
 import { Breadcrumbs } from "../components/Breadcrumbs";
+import { StagesPanel } from "../components/StagesPanel";
 
 const skeletonSteps = [0, 1, 2, 3, 4];
 const skeletonDetails = [0, 1, 2, 3];
@@ -130,6 +131,10 @@ export function FestivalDetailsPage() {
           </div>
         </dl>
       </section>
+
+      <div className="mt-6">
+        <StagesPanel festivalId={data.id} />
+      </div>
     </div>
   );
 }
