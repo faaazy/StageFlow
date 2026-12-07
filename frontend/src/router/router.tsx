@@ -8,6 +8,7 @@ import { PublicLayout } from "../layouts/PublicLayout";
 import { LandingPage } from "../pages/LandingPage";
 import { FestivalsPage } from "../pages/FestivalsPage";
 import { FestivalDetailsPage } from "../pages/FestivalDetailsPage";
+import { ArtistsPage } from "../pages/ArtistsPage";
 
 export const router = createBrowserRouter([
   {
@@ -33,6 +34,7 @@ export const router = createBrowserRouter([
           { path: "schedule", element: <SchedulePage /> },
           { path: "festivals", element: <FestivalsPage /> },
           { path: "festivals/:festivalId", element: <FestivalDetailsPage /> },
+          { path: "artists", element: <ArtistsPage /> },
         ],
       },
     ],

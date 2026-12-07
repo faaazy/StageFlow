@@ -24,7 +24,7 @@ const navItems: { label: string; to?: string; icon: LucideIcon }[] = [
   { label: "Dashboard", icon: LayoutDashboard },
   { label: "Festivals", to: "festivals", icon: Flag },
   { label: "Schedule", to: "schedule", icon: Clock },
-  { label: "Artists", icon: Mic },
+  { label: "Artists", to: "artists", icon: Mic },
   { label: "Stages", icon: Layers },
   { label: "Tickets", icon: Ticket },
   { label: "Orders", icon: ShoppingCart },
