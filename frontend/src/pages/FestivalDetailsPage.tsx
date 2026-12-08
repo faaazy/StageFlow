@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { getFestival } from "../api/festivalsApi";
 import { FestivalStatusLabel } from "../components/FestivalStatusLabel";
 import { FestivalStatusStepper } from "../components/FestivalStatusStepper";
@@ -82,8 +82,15 @@ export function FestivalDetailsPage() {
         <h1 className="min-w-0 break-words text-[32px] font-semibold tracking-tight text-text">
           {data.name}
         </h1>
-        <div className="shrink-0">
+        <div className="flex shrink-0 items-center gap-3">
           <FestivalStatusLabel status={data.status} />
+
+          <Link
+            to="schedule"
+            className="inline-flex h-9 items-center justify-center rounded-[6px] border border-border px-4 text-[14px] text-text transition-colors hover:bg-surface focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+          >
+            Schedule
+          </Link>
         </div>
       </div>
 

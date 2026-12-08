@@ -59,3 +59,16 @@ export async function createPerformance(
 
   return await res.json();
 }
+
+// GET festival performances req
+export async function getFestivalPerformances(
+  festivalId: string,
+): Promise<SchedulePerformance[]> {
+  const res = await apiFetch(`/festivals/${festivalId}/performances`);
+
+  if (res.status === 404) throw new Error("Festival not found");
+
+  if (!res.ok) throw new Error("Failed to load schedule");
+
+  return await res.json();
+}

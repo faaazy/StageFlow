@@ -31,9 +31,11 @@ POST {{StageFlowHostAddress}}/auth/login
 Content-Type: application/json
 
 {
-  "email": "stageflow.test@example.com",
-  "password": "StrongPass123!"
+  "email": "testemail@test.com",
+  "password": "P@ssw0rd"
 }
+
+### 
 
 @token = {{login.response.body.accessToken}}
 
@@ -47,10 +49,10 @@ Authorization: Bearer {{token}}
 {
   "name": "Test Festival",
   "description": "Festival for development",
-  "location": "Tallinn",
+  "location": "New York",
   "startDate": "2027-06-15T10:00:00Z",
   "endDate": "2027-06-17T22:00:00Z",
-  "timeZone": "Europe/Tallinn"
+  "timeZone": "America/New_York"
 }
 
 ###
