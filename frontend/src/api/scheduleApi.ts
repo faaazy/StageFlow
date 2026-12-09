@@ -53,6 +53,16 @@ export async function createPerformance(
     throw new Error("This performance conflicts with another performance.");
   }
 
+  if (res.status === 400) {
+    const message: string = await res.json();
+    throw new Error(message);
+  }
+
+  if (res.status === 403)
+    throw new Error("You can only schedule performances in your own festivals");
+
+  if (res.status === 404) throw new Error("Stage or artist not found");
+
   if (!res.ok) {
     throw new Error("Could not create performance.");
   }

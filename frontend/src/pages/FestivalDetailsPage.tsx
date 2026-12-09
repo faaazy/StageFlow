@@ -87,9 +87,9 @@ export function FestivalDetailsPage() {
 
           <Link
             to="schedule"
-            className="inline-flex h-9 items-center justify-center rounded-[6px] border border-border px-4 text-[14px] text-text transition-colors hover:bg-surface focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+            className="inline-flex h-9 w-full items-center justify-center rounded-[6px] bg-accent px-5 text-[15px] font-semibold text-accent-fg hover:brightness-95 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto dark:hover:brightness-110"
           >
-            Schedule
+            Open Schedule
           </Link>
         </div>
       </div>

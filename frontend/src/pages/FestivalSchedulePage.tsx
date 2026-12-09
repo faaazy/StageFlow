@@ -5,6 +5,7 @@ import { StatusAlert } from "../components/StatusAlert";
 import { formatTime } from "../utils/formatTime";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { getFestival } from "../api/festivalsApi";
+import { PerformanceForm } from "../components/PerformanceForm";
 
 export function FestivalSchedulePage() {
   const { festivalId } = useParams();
@@ -46,7 +47,7 @@ export function FestivalSchedulePage() {
 
             {!isPending && !isError && data && data.length > 0 && (
               <span className="font-mono text-[13px] text-muted">
-                {data.length}{" "}
+                {data.length}
                 {data.length === 1 ? "performance" : "performances"}
               </span>
             )}
@@ -90,6 +91,13 @@ export function FestivalSchedulePage() {
               <p className="text-[15px] text-muted">No performances yet.</p>
             </div>
           )}
+
+        {festival && (
+          <PerformanceForm
+            festivalId={festival.id}
+            timeZone={festival.timeZone}
+          />
+        )}
 
         {!isPending &&
           !isFestivalPending &&
