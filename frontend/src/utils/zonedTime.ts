@@ -24,6 +24,24 @@ function getOffsetMs(date: Date, timeZone: string): number {
   return wallAsUtc - Math.floor(date.getTime() / 1000) * 1000;
 }
 
+function wallTimeToUtcIso(
+  year: number,
+  month: number,
+  day: number,
+  hours: number,
+  minutes: number,
+  seconds: number,
+  timeZone: string,
+): string {
+  const wallAsUtc = Date.UTC(year, month - 1, day, hours, minutes, seconds);
+
+  let utc = wallAsUtc - getOffsetMs(new Date(wallAsUtc), timeZone);
+
+  utc = wallAsUtc - getOffsetMs(new Date(utc), timeZone);
+
+  return new Date(utc).toISOString();
+}
+
 export function zonedDateToUtcIso(
   date: string,
   timeZone: string,
@@ -33,11 +51,16 @@ export function zonedDateToUtcIso(
   const [hours, minutes, seconds] =
     boundary === "start" ? [0, 0, 0] : [23, 59, 59];
 
-  const wallAsUtc = Date.UTC(year, month - 1, day, hours, minutes, seconds);
+  return wallTimeToUtcIso(year, month, day, hours, minutes, seconds, timeZone);
+}
 
-  let utc = wallAsUtc - getOffsetMs(new Date(wallAsUtc), timeZone);
+export function zonedDateTimeToUtcIso(
+  dateTime: string,
+  timeZone: string,
+): string {
+  const [year, month, day, hours, minutes, seconds = 0] = dateTime
+    .split(/[-T:]/)
+    .map(Number);
 
-  utc = wallAsUtc - getOffsetMs(new Date(utc), timeZone);
-
-  return new Date(utc).toISOString();
+  return wallTimeToUtcIso(year, month, day, hours, minutes, seconds, timeZone);
 }
