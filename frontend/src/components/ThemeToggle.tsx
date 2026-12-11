@@ -1,5 +1,5 @@
 import { Moon, Sun } from "lucide-react";
-import { useTheme } from "../theme/useTheme";
+import { useThemeStore } from "../theme/themeStore";
 
 const themeIconProps = {
   "aria-hidden": true,
@@ -8,7 +8,8 @@ const themeIconProps = {
 };
 
 export function ThemeToggle() {
-  const { isDark, toggleTheme } = useTheme();
+  const isDark = useThemeStore((s) => s.isDark);
+  const toggleTheme = useThemeStore((s) => s.toggleTheme);
 
   const label = isDark ? "Switch to light theme" : "Switch to dark theme";
 

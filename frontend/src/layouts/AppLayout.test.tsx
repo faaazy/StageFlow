@@ -3,7 +3,6 @@ import { afterEach, describe, expect, test } from "vitest";
 import { createMemoryRouter, RouterProvider } from "react-router-dom";
 import { AppLayout } from "./AppLayout";
 import { AuthProvider } from "../auth/AuthContext";
-import { ThemeProvider } from "../theme/ThemeContext";
 import { renderWithQueryClient } from "../test/test-utils";
 
 afterEach(() => cleanup());
@@ -29,9 +28,7 @@ describe("AppLayout", () => {
 
     renderWithQueryClient(
       <AuthProvider>
-        <ThemeProvider>
-          <RouterProvider router={router} />
-        </ThemeProvider>
+        <RouterProvider router={router} />
       </AuthProvider>,
     );
 
