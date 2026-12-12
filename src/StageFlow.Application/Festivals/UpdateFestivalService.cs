@@ -32,6 +32,8 @@ public class UpdateFestivalService(IFestivalRepository festivalRepository)
         if(endDate <= startDate) 
             throw new FestivalValidationException("End date must be later than start date"); 
 
+        FestivalValidation.EnsureValidTimeZone(timeZone);
+
         festival.Name = name.Trim();
         festival.Description = description?.Trim();
         festival.Location = location.Trim();

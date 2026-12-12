@@ -27,6 +27,8 @@ public class CreateFestivalService(IFestivalRepository festivalRepository)
         if(endDate <= startDate) 
             throw new FestivalValidationException("End date must be later than start date"); 
 
+        FestivalValidation.EnsureValidTimeZone(timeZone);
+
         var festival = new Festival
         {
             OrganizerId = organizerId,

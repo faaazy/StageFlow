@@ -449,4 +449,73 @@ public class FestivalsApiTests(StageFlowApiFactory factory)
 
         response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
     }
+
+    private static object FestivalBodyWithTimeZone(string timeZone) => new
+    {
+        Name = "Zone Fest",
+        Location = "Somewhere",
+        StartDate = DateTime.UtcNow.AddDays(30),
+        EndDate = DateTime.UtcNow.AddDays(32),
+        TimeZone = timeZone
+    };
+
+    [Theory]
+    [InlineData("Europe/Tallinn")]
+    [InlineData("America/New_York")]
+    [InlineData("UTC")]
+    public async Task Create_WithValidTimeZone_ReturnsCreated(string timeZone)
+    {
+        var (_, token) = await RegisterAndLoginAsync();
+
+        var response = await _client.SendAsync(
+            CreateFestivalRequest(FestivalBodyWithTimeZone(timeZone), token));
+
+        response.StatusCode.Should().Be(HttpStatusCode.Created);
+    }
+
+    [Theory]
+    [InlineData("Czech Republic/Prague")]
+    [InlineData("")]
+    [InlineData("   ")]
+    public async Task Create_WithInvalidTimeZone_ReturnsBadRequest(string timeZone)
+    {
+        var (_, token) = await RegisterAndLoginAsync();
+
+        var response = await _client.SendAsync(
+            CreateFestivalRequest(FestivalBodyWithTimeZone(timeZone), token));
+
+        response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+    }
+
+    [Theory]
+    [InlineData("Europe/Tallinn")]
+    [InlineData("America/New_York")]
+    [InlineData("UTC")]
+    public async Task Update_WithValidTimeZone_ReturnsOk(string timeZone)
+    {
+        var (_, token) = await RegisterAndLoginAsync();
+        var created = await _client.SendAsync(CreateFestivalRequest(ValidFestivalBody(), token));
+        var festival = await created.Content.ReadFromJsonAsync<FestivalResponseDto>();
+
+        var response = await _client.SendAsync(
+            UpdateFestivalRequest(festival!.Id, FestivalBodyWithTimeZone(timeZone), token));
+
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
+    }
+
+    [Theory]
+    [InlineData("Czech Republic/Prague")]
+    [InlineData("")]
+    [InlineData("   ")]
+    public async Task Update_WithInvalidTimeZone_ReturnsBadRequest(string timeZone)
+    {
+        var (_, token) = await RegisterAndLoginAsync();
+        var created = await _client.SendAsync(CreateFestivalRequest(ValidFestivalBody(), token));
+        var festival = await created.Content.ReadFromJsonAsync<FestivalResponseDto>();
+
+        var response = await _client.SendAsync(
+            UpdateFestivalRequest(festival!.Id, FestivalBodyWithTimeZone(timeZone), token));
+
+        response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+    }
 }
