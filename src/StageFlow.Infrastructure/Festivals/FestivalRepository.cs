@@ -34,4 +34,10 @@ public class FestivalRepository(AppDbContext dbContext) : IFestivalRepository
             .AsNoTracking()
             .ToListAsync();
     }
+
+    public async Task DeleteAsync(Festival festival)
+    {
+        dbContext.Festivals.Remove(festival);
+        await dbContext.SaveChangesAsync();
+    }
 }

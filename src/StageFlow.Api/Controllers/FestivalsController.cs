@@ -15,7 +15,8 @@ public class FestivalsController(
     CreateFestivalService createFestivalService,
     GetFestivalService getFestivalService,
     UpdateFestivalService updateFestivalService,
-    ChangeFestivalStatusService changeStatusService) : ControllerBase
+    ChangeFestivalStatusService changeStatusService,
+    DeleteFestivalService deleteFestivalService) : ControllerBase
 {
     private static FestivalResponse ToResponse(Festival festival) => new()
     {
@@ -131,6 +132,30 @@ public class FestivalsController(
         catch (FestivalStatusTransitionException ex)
         {
             return BadRequest(ex.Message);
+        }
+    }
+
+    [HttpDelete("{id:guid}")]
+    public async Task<ActionResult> DeleteFestival(Guid id)
+    {
+        if(!User.TryGetUserId(out var userId)) return Unauthorized();
+
+        try
+        {
+            await deleteFestivalService.DeleteAsync(id, userId);
+            return NoContent();
+        }
+        catch (FestivalNotFoundException)
+        {
+            return NotFound();
+        }
+        catch (FestivalAccessDeniedException)
+        {
+            return Forbid();
+        }
+        catch (FestivalDeletionNotAllowedException ex)
+        {
+            return Conflict(ex.Message);
         }
     }
 }

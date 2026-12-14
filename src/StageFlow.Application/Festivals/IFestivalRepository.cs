@@ -11,4 +11,6 @@ public interface IFestivalRepository
     Task UpdateAsync(Festival festival);
 
     Task<List<Festival>> GetByOrganizerAsync(Guid organizerId);
+
+    Task DeleteAsync(Festival festival);
 }

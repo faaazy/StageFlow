@@ -518,4 +518,103 @@ public class FestivalsApiTests(StageFlowApiFactory factory)
 
         response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
     }
+
+    private static HttpRequestMessage DeleteFestivalRequest(Guid id, string? token)
+    {
+        var request = new HttpRequestMessage(HttpMethod.Delete, $"/festivals/{id}");
+
+        if (token is not null)
+        {
+            request.Headers.Authorization =
+                new AuthenticationHeaderValue("Bearer", token);
+        }
+
+        return request;
+    }
+
+    private async Task<Guid> CreateDraftFestivalAsync(string token)
+    {
+        var response = await _client.SendAsync(CreateFestivalRequest(ValidFestivalBody(), token));
+        var festival = await response.Content.ReadFromJsonAsync<FestivalResponseDto>();
+
+        return festival!.Id;
+    }
+
+    [Fact]
+    public async Task Delete_WithoutToken_ReturnsUnauthorized()
+    {
+        var response = await _client.SendAsync(DeleteFestivalRequest(Guid.NewGuid(), token: null));
+
+        response.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
+    }
+
+    [Fact]
+    public async Task Delete_NotExistingFestival_ReturnsNotFound()
+    {
+        var (_, token) = await RegisterAndLoginAsync();
+
+        var response = await _client.SendAsync(DeleteFestivalRequest(Guid.NewGuid(), token));
+
+        response.StatusCode.Should().Be(HttpStatusCode.NotFound);
+    }
+
+    [Fact]
+    public async Task Delete_OwnDraftFestival_ReturnsNoContentAndFestivalIsGone()
+    {
+        var (_, token) = await RegisterAndLoginAsync();
+        var festivalId = await CreateDraftFestivalAsync(token);
+
+        var response = await _client.SendAsync(DeleteFestivalRequest(festivalId, token));
+        var reloaded = await _client.SendAsync(GetFestivalRequest(festivalId, token));
+
+        response.StatusCode.Should().Be(HttpStatusCode.NoContent);
+        reloaded.StatusCode.Should().Be(HttpStatusCode.NotFound);
+    }
+
+    [Fact]
+    public async Task Delete_ByAnotherUser_ReturnsForbiddenAndFestivalRemains()
+    {
+        var (_, ownerToken) = await RegisterAndLoginAsync();
+        var (_, strangerToken) = await RegisterAndLoginAsync();
+        var festivalId = await CreateDraftFestivalAsync(ownerToken);
+
+        var response = await _client.SendAsync(DeleteFestivalRequest(festivalId, strangerToken));
+        var reloaded = await _client.SendAsync(GetFestivalRequest(festivalId, ownerToken));
+
+        response.StatusCode.Should().Be(HttpStatusCode.Forbidden);
+        reloaded.StatusCode.Should().Be(HttpStatusCode.OK);
+    }
+
+    [Fact]
+    public async Task Delete_PublishedFestival_ReturnsConflictAndFestivalRemains()
+    {
+        var (_, token) = await RegisterAndLoginAsync();
+        var festivalId = await CreateDraftFestivalAsync(token);
+        await _client.SendAsync(ChangeStatusRequest(festivalId, new { Status = "Published" }, token));
+
+        var response = await _client.SendAsync(DeleteFestivalRequest(festivalId, token));
+        var reloaded = await _client.SendAsync(GetFestivalRequest(festivalId, token));
+
+        response.StatusCode.Should().Be(HttpStatusCode.Conflict);
+        reloaded.StatusCode.Should().Be(HttpStatusCode.OK);
+    }
+
+    [Fact]
+    public async Task Delete_DraftFestivalWithStage_ReturnsNoContent()
+    {
+        var (_, token) = await RegisterAndLoginAsync();
+        var festivalId = await CreateDraftFestivalAsync(token);
+
+        var stageRequest = new HttpRequestMessage(HttpMethod.Post, $"/festivals/{festivalId}/stages")
+        {
+            Content = JsonContent.Create(new { Name = "Main Stage" })
+        };
+        stageRequest.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        var stageResponse = await _client.SendAsync(stageRequest);
+        stageResponse.StatusCode.Should().Be(HttpStatusCode.Created);
+
+        var response = await _client.SendAsync(DeleteFestivalRequest(festivalId, token));
+
+        response.StatusCode.Should().Be(HttpStatusCode.NoContent);
+    }
 }
