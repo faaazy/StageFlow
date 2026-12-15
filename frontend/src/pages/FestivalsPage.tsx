@@ -5,9 +5,10 @@ import { StatusAlert } from "../components/StatusAlert";
 import { formatDate } from "../utils/formatTime";
 import { CreateFestivalForm } from "../components/CreateFestivalForm";
 import { Link } from "react-router-dom";
+import { DeleteFestivalButton } from "../components/DeleteFestivalButton";
 
 const columnsClassName =
-  "sm:grid-cols-[minmax(0,2fr)_minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]";
+  "sm:grid-cols-[minmax(0,2fr)_minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)_auto]";
 
 const skeletonRows = [0, 1, 2];
 
@@ -77,6 +78,7 @@ export function FestivalsPage() {
               <span>Dates</span>
               <span>Location</span>
               <span>Status</span>
+              <span>Actions</span>
             </div>
 
             <ul className="divide-y divide-border">
@@ -109,6 +111,9 @@ export function FestivalsPage() {
                     >
                       {festival.location}
                     </p>
+                    <div className="col-span-2 row-start-4 sm:col-span-1 sm:col-start-5 sm:row-start-1">
+                      <DeleteFestivalButton festival={festival} />
+                    </div>
                   </li>
                 );
               })}

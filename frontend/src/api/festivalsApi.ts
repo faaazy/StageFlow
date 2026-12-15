@@ -68,3 +68,18 @@ export async function getFestival(id: string): Promise<Festival> {
 
   return res.json();
 }
+
+export async function deleteFestival(id: string): Promise<void> {
+  const res = await apiFetch(`/festivals/${id}`, {
+    method: "DELETE",
+  });
+
+  if (res.status === 409) {
+    const message: string = await res.json();
+    throw new Error(message);
+  }
+
+  if (res.status === 404) throw new Error("Festival not found");
+
+  if (!res.ok) throw new Error("Failed to delete festival");
+}
