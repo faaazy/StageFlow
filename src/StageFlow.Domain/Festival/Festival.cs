@@ -21,6 +21,7 @@ public class Festival
     public FestivalStatus Status {get; private set;} = FestivalStatus.Draft;
 
     public ICollection<Stage> Stages {get; set;} = [];
+    public ICollection<TicketType> TicketTypes {get; set;} = [];
 
     public void ChangeStatus(FestivalStatus newStatus)
     {

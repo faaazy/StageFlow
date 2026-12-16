@@ -17,7 +17,7 @@ namespace StageFlow.Infrastructure.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.12")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -259,6 +259,35 @@ namespace StageFlow.Infrastructure.Migrations
                     b.ToTable("Stages");
                 });
 
+            modelBuilder.Entity("StageFlow.Domain.Festival.TicketType", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("FestivalId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)");
+
+                    b.Property<int>("TotalQuantity")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FestivalId", "Name")
+                        .IsUnique();
+
+                    b.ToTable("TicketTypes");
+                });
+
             modelBuilder.Entity("StageFlow.Infrastructure.Identity.ApplicationUser", b =>
                 {
                     b.Property<Guid>("Id")
@@ -423,9 +452,22 @@ namespace StageFlow.Infrastructure.Migrations
                     b.Navigation("Festival");
                 });
 
+            modelBuilder.Entity("StageFlow.Domain.Festival.TicketType", b =>
+                {
+                    b.HasOne("StageFlow.Domain.Festival.Festival", "Festival")
+                        .WithMany("TicketTypes")
+                        .HasForeignKey("FestivalId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Festival");
+                });
+
             modelBuilder.Entity("StageFlow.Domain.Festival.Festival", b =>
                 {
                     b.Navigation("Stages");
+
+                    b.Navigation("TicketTypes");
                 });
 #pragma warning restore 612, 618
         }

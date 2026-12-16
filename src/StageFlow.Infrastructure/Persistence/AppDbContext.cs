@@ -18,6 +18,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
 
     public DbSet<Performance> Performances {get; set;}
 
+    public DbSet<TicketType> TicketTypes {get; set;}
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -26,5 +28,6 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
         modelBuilder.ApplyConfiguration(new StageConfiguration());
         modelBuilder.ApplyConfiguration(new ArtistConfiguration());
         modelBuilder.ApplyConfiguration(new PerformanceConfiguration());
+        modelBuilder.ApplyConfiguration(new TicketTypeConfiguration());
     }
 } 
