@@ -11,12 +11,14 @@ using StageFlow.Application.Auth;
 using StageFlow.Application.Festivals;
 using StageFlow.Application.Schedule;
 using StageFlow.Application.Stages;
+using StageFlow.Application.TicketTypes;
 using StageFlow.Infrastructure.Artists;
 using StageFlow.Infrastructure.Festivals;
 using StageFlow.Infrastructure.Identity;
 using StageFlow.Infrastructure.Persistence;
 using StageFlow.Infrastructure.Schedule;
 using StageFlow.Infrastructure.Stages;
+using StageFlow.Infrastructure.TicketTypes;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -108,6 +110,10 @@ builder.Services.AddScoped<GetStagesService>();
 builder.Services.AddScoped<IArtistRepository, ArtistRepository>();
 builder.Services.AddScoped<CreateArtistService>();
 builder.Services.AddScoped<GetArtistsService>();
+
+builder.Services.AddScoped<ITicketTypeRepository, TicketTypeRepository>();
+builder.Services.AddScoped<CreateTicketTypeService>();
+builder.Services.AddScoped<GetTicketTypesService>();
 
 builder.Services.AddSingleton<IJwtTokenService, JwtTokenService>();
 
