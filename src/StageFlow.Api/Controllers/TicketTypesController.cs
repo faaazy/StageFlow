@@ -1,11 +1,8 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using StageFlow.Api.Auth;
-using StageFlow.Api.Contracts.Stages;
 using StageFlow.Api.Contracts.TicketTypes;
 using StageFlow.Application.Festivals.Exceptions;
-using StageFlow.Application.Stages;
-using StageFlow.Application.Stages.Exceptions;
 using StageFlow.Application.TicketTypes;
 using StageFlow.Application.TicketTypes.Exceptions;
 using StageFlow.Domain.Festival;
@@ -15,7 +12,7 @@ namespace StageFlow.Api.Controllers;
 [ApiController]
 [Authorize]
 [Route("festivals/{festivalId:guid}/ticket-types")]
-public class TicketTypeController(
+public class TicketTypesController(
     CreateTicketTypeService createTicketTypeService,
     GetTicketTypesService getTicketTypesService) : ControllerBase
 {

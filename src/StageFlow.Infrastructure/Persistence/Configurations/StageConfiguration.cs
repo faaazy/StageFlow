@@ -16,6 +16,5 @@ public class StageConfiguration : IEntityTypeConfiguration<Stage>
         builder.HasOne(s => s.Festival)
             .WithMany(f => f.Stages)
             .HasForeignKey(s => s.FestivalId);
-
     }
 }

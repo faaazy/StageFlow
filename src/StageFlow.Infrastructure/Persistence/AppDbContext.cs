@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using StageFlow.Domain.Festival;
+using StageFlow.Domain.Orders;
 using StageFlow.Infrastructure.Identity;
 using StageFlow.Infrastructure.Persistence.Configurations;
 
@@ -20,6 +21,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
 
     public DbSet<TicketType> TicketTypes {get; set;}
 
+    public DbSet<Order> Orders {get; set;}
+    public DbSet<OrderItem> OrderItems {get; set;}
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -29,5 +33,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
         modelBuilder.ApplyConfiguration(new ArtistConfiguration());
         modelBuilder.ApplyConfiguration(new PerformanceConfiguration());
         modelBuilder.ApplyConfiguration(new TicketTypeConfiguration());
+        modelBuilder.ApplyConfiguration(new OrderConfiguration());
+        modelBuilder.ApplyConfiguration(new OrderItemConfiguration());
     }
 } 
