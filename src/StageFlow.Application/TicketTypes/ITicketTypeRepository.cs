@@ -9,4 +9,6 @@ public interface ITicketTypeRepository
     Task<List<TicketType>> GetByFestivalAsync(Guid festivalId);
 
     Task<bool> ExistsAsync(Guid festivalId, string name);
+
+    Task<List<TicketType>> GetByIdsAsync(IEnumerable<Guid> ids);
 }

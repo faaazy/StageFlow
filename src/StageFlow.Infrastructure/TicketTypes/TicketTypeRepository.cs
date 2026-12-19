@@ -30,4 +30,12 @@ public class TicketTypeRepository(AppDbContext dbContext) : ITicketTypeRepositor
         return await dbContext.TicketTypes
             .AnyAsync(t => t.FestivalId == festivalId && t.Name == name);
     }
+
+    public async Task<List<TicketType>> GetByIdsAsync(IEnumerable<Guid> ids)
+    {
+        var idList = ids.ToList();
+
+        return await dbContext.TicketTypes
+            .Where(t => idList.Contains(t.Id)).ToListAsync();
+    }
 }

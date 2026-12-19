@@ -1,0 +1,10 @@
+using StageFlow.Domain.Orders;
+
+namespace StageFlow.Application.Orders;
+
+public interface IOrderRepository
+{
+    Task<Order> AddAsync(Order order);
+
+    Task<int> GetReservedQuantityAsync(Guid ticketTypeId, DateTime now);
+}
