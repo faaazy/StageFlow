@@ -38,4 +38,18 @@ public class TicketTypeRepository(AppDbContext dbContext) : ITicketTypeRepositor
         return await dbContext.TicketTypes
             .Where(t => idList.Contains(t.Id)).ToListAsync();
     }
+
+    public async Task<List<TicketType>> GetByIdsForUpdateAsync(IEnumerable<Guid> ids)
+    {
+        var idArray = ids.ToArray();
+
+        return await dbContext.TicketTypes
+            .FromSql($"""
+                SELECT * FROM "TicketTypes"
+                WHERE "Id" = ANY({idArray})
+                ORDER BY "Id"
+                FOR UPDATE
+                """)
+            .ToListAsync();
+    }
 }

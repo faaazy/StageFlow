@@ -6,12 +6,14 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using StageFlow.Api.Auth;
+using StageFlow.Application;
 using StageFlow.Application.Artists;
 using StageFlow.Application.Auth;
 using StageFlow.Application.Festivals;
 using StageFlow.Application.Schedule;
 using StageFlow.Application.Stages;
 using StageFlow.Application.TicketTypes;
+using StageFlow.Infrastructure;
 using StageFlow.Infrastructure.Artists;
 using StageFlow.Infrastructure.Festivals;
 using StageFlow.Infrastructure.Identity;
@@ -116,6 +118,10 @@ builder.Services.AddScoped<CreateTicketTypeService>();
 builder.Services.AddScoped<GetTicketTypesService>();
 
 builder.Services.AddSingleton<IJwtTokenService, JwtTokenService>();
+
+builder.Services.AddSingleton(TimeProvider.System);
+
+builder.Services.AddScoped<ITransactionRunner, EfTransactionRunner>();
 
 builder.Services.AddCors(options =>
 {
