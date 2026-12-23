@@ -67,5 +67,24 @@ public class Order
 
         Items.Add(new OrderItem(Id, ticketTypeId, quantity, unitPrice));
     }
+
+    public void Confirm(DateTime now)
+    {
+        if(Status != OrderStatus.Reserved)
+            throw new InvalidOperationException("Status of the order must be Reserved");
+
+        if(IsExpired(now))
+            throw new InvalidOperationException("Reservation has expired");
+
+        Status = OrderStatus.Confirmed;
+    }
+
+    public void Cancel()
+    {
+        if(Status != OrderStatus.Reserved)
+            throw new InvalidOperationException("Status of the order must be Reserved");
+        
+        Status = OrderStatus.Cancelled;
+    }
     private Order() { }
 }
