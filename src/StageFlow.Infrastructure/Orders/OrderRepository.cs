@@ -24,4 +24,16 @@ public class OrderRepository(AppDbContext dbContext): IOrderRepository
                 || (i.Order.Status == OrderStatus.Reserved && i.Order.ExpiresAt > now ))
             .SumAsync(i => i.Quantity);
     }
+
+    public async Task<Order?> GetByIdAsync(Guid id)
+    {
+        return await dbContext.Orders
+            .Include(o => o.Items)
+            .FirstOrDefaultAsync(o => o.Id == id);
+    }
+
+    public async Task UpdateAsync(Order order)
+    {
+        await dbContext.SaveChangesAsync();
+    }
 }
