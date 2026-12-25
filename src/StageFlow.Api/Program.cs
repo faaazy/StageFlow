@@ -121,6 +121,8 @@ builder.Services.AddScoped<GetTicketTypesService>();
 
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<CreateOrderService>();
+builder.Services.AddScoped<ConfirmOrderService>();
+builder.Services.AddScoped<CancelOrderService>();
 
 builder.Services.AddSingleton<IJwtTokenService, JwtTokenService>();
 

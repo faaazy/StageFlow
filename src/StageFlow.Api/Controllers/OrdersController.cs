@@ -6,7 +6,6 @@ using StageFlow.Application.Festivals.Exceptions;
 using StageFlow.Application.Orders;
 using StageFlow.Application.Orders.Exceptions;
 using StageFlow.Application.TicketTypes.Exceptions;
-using StageFlow.Domain.Orders;
 
 namespace StageFlow.Api.Controllers;
 
@@ -15,23 +14,6 @@ namespace StageFlow.Api.Controllers;
 [Route("festivals/{festivalId:guid}/orders")]
 public class OrdersController(CreateOrderService createOrderService) : ControllerBase
 {
-    private static OrderResponse ToResponse(Order order) => new()
-    {
-        Id = order.Id,
-        FestivalId = order.FestivalId,
-        Status = order.Status,
-        CreatedAt = order.CreatedAt,
-        ExpiresAt = order.ExpiresAt,
-        TotalPrice = order.Items.Sum(i => i.Quantity * i.UnitPrice),
-        Items = order.Items.Select(i => new OrderItemResponse
-        {
-            Id = i.Id,
-            TicketTypeId = i.TicketTypeId,
-            Quantity = i.Quantity,
-            UnitPrice = i.UnitPrice
-        }).ToList()
-    };
-
     [HttpPost]
     public async Task<ActionResult<OrderResponse>> Create(Guid festivalId, CreateOrderRequest request)
     {
@@ -43,7 +25,7 @@ public class OrdersController(CreateOrderService createOrderService) : Controlle
         {
             var order = await createOrderService.CreateAsync(festivalId, userId, items);
 
-            return Created($"/festivals/{festivalId}/orders/{order.Id}", ToResponse(order));
+            return Created($"/festivals/{festivalId}/orders/{order.Id}", OrderMapping.ToResponse(order));
         }
         catch (FestivalNotFoundException notFoundEx)
         {
@@ -65,6 +47,5 @@ public class OrdersController(CreateOrderService createOrderService) : Controlle
         {
             return Conflict(ex.Message);
         }
-
     }
 }
