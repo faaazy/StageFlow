@@ -123,6 +123,8 @@ builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<CreateOrderService>();
 builder.Services.AddScoped<ConfirmOrderService>();
 builder.Services.AddScoped<CancelOrderService>();
+builder.Services.AddScoped<GetOrderService>();
+builder.Services.AddScoped<GetMyOrdersService>();
 
 builder.Services.AddSingleton<IJwtTokenService, JwtTokenService>();
 

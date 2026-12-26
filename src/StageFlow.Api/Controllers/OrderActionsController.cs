@@ -12,7 +12,9 @@ namespace StageFlow.Api.Controllers;
 [Route("orders")]
 public class OrderActionsController(
     ConfirmOrderService confirmOrderService,
-    CancelOrderService cancelOrderService)
+    CancelOrderService cancelOrderService,
+    GetOrderService getOrderService,
+    GetMyOrdersService getMyOrdersService)
     : ControllerBase
 {
 
@@ -52,22 +54,36 @@ public class OrderActionsController(
         {
             return NotFound(orderNotFoundEx.Message);
         }
-                catch (OrderStateException ex)
+        catch (OrderStateException ex)
         {
             return Conflict(ex.Message);
         }
     }
 
-    // [HttpGet("{orderId:guid}")]
-    // public async Task<ActionResult<OrderResponse>> GetById(Guid orderId)
-    // {
-    //     try
-    //     {
-    //         var order = await
-    //     }
-    //     catch (ex)
-    //     {
-    //         throw new ;
-    //     }
-    // }
+    [HttpGet("{orderId:guid}")]
+    public async Task<ActionResult<OrderResponse>> GetById(Guid orderId)
+    {
+        if(!User.TryGetUserId(out var userId)) return Unauthorized();
+
+        try
+        {
+            var order = await getOrderService.GetByIdAsync(orderId, userId);
+
+            return Ok(OrderMapping.ToResponse(order));
+        }
+        catch (OrderNotFoundException)
+        {
+            return NotFound();
+        }
+    }
+
+    [HttpGet("mine")]
+    public async Task<ActionResult<List<OrderResponse>>> GetMine()
+    {
+        if(!User.TryGetUserId(out var userId)) return Unauthorized();
+
+        var orders = await getMyOrdersService.GetByUserAsync(userId);
+
+        return Ok(orders.Select(OrderMapping.ToResponse).ToList());
+    }
 }

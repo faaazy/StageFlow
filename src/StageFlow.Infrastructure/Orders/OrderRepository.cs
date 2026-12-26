@@ -36,4 +36,14 @@ public class OrderRepository(AppDbContext dbContext): IOrderRepository
     {
         await dbContext.SaveChangesAsync();
     }
+
+    public async Task<List<Order>> GetByUserAsync(Guid userId)
+    {
+        return await dbContext.Orders
+            .Include(o => o.Items)
+            .Where(o => o.UserId == userId)
+            .OrderByDescending(o => o.CreatedAt)
+            .AsNoTracking()
+            .ToListAsync();
+    }
 }

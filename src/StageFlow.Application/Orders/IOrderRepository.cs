@@ -11,4 +11,6 @@ public interface IOrderRepository
     Task<Order?> GetByIdAsync(Guid id);
 
     Task UpdateAsync(Order order);
+
+    Task<List<Order>> GetByUserAsync(Guid userId);
 }
