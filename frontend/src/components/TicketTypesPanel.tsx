@@ -93,26 +93,36 @@ export function TicketTypesPanel({ festivalId }: { festivalId: string }) {
       )}
 
       {!isPending && !isError && data && data.length > 0 && (
-        <ul className="divide-y divide-border">
-          {data.map((type) => (
-            <li
-              key={type.id}
-              className="px-5 py-3 flex items-center justify-between gap-4 transition-colors hover:bg-[color-mix(in_srgb,var(--text)_6%,var(--surface))]"
-            >
-              <span className="text-[15px] font-semibold text-text">
-                {type.name}
-              </span>
-              <div className="flex items-baseline gap-6 font-mono">
+        <>
+          <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-2 text-[12px] uppercase tracking-wide text-muted">
+            <span>Name</span>
+            <div className="flex gap-6 font-mono">
+              <span className="w-20 text-right">Price</span>
+              <span className="w-16 text-right">Tickets</span>
+            </div>
+          </div>
+
+          <ul className="divide-y divide-border">
+            {data.map((type) => (
+              <li
+                key={type.id}
+                className="flex items-center justify-between gap-4 px-5 py-3 transition-colors hover:bg-[color-mix(in_srgb,var(--text)_6%,var(--surface))]"
+              >
                 <span className="text-[15px] font-semibold text-text">
-                  {type.price.toFixed(2)}
+                  {type.name}
                 </span>
-                <span className="text-[15px] text-muted">
-                  {type.totalQuantity}
-                </span>
-              </div>
-            </li>
-          ))}
-        </ul>
+                <div className="flex items-baseline gap-6 font-mono">
+                  <span className="w-20 text-right text-[15px] font-semibold text-text">
+                    {type.price.toFixed(2)}
+                  </span>
+                  <span className="w-16 text-right text-[15px] text-muted">
+                    {type.totalQuantity}
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </>
       )}
 
       <form
