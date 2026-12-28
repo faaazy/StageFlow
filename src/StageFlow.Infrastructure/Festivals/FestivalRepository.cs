@@ -40,4 +40,13 @@ public class FestivalRepository(AppDbContext dbContext) : IFestivalRepository
         dbContext.Festivals.Remove(festival);
         await dbContext.SaveChangesAsync();
     }
+
+    public async Task<List<Festival>> GetOnSaleAsync()
+    {
+        return await dbContext.Festivals
+            .Where(f => f.Status == FestivalStatus.OnSale)
+            .OrderBy(f => f.StartDate)
+            .AsNoTracking()
+            .ToListAsync();
+    }
 }

@@ -106,6 +106,7 @@ builder.Services.AddScoped<GetFestivalService>();
 builder.Services.AddScoped<UpdateFestivalService>();
 builder.Services.AddScoped<ChangeFestivalStatusService>();
 builder.Services.AddScoped<DeleteFestivalService>();
+builder.Services.AddScoped<GetPublicFestivalsService>();
 
 builder.Services.AddScoped<IStageRepository, StageRepository>();
 builder.Services.AddScoped<CreateStageService>();

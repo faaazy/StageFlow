@@ -16,7 +16,8 @@ public class FestivalsController(
     GetFestivalService getFestivalService,
     UpdateFestivalService updateFestivalService,
     ChangeFestivalStatusService changeStatusService,
-    DeleteFestivalService deleteFestivalService) : ControllerBase
+    DeleteFestivalService deleteFestivalService,
+    GetPublicFestivalsService getPublicFestivalsService) : ControllerBase
 {
     private static FestivalResponse ToResponse(Festival festival) => new()
     {
@@ -28,6 +29,17 @@ public class FestivalsController(
         StartDate = festival.StartDate,
         EndDate = festival.EndDate,
         Status = festival.Status,
+        TimeZone = festival.TimeZone
+    };
+
+    private static PublicFestivalResponse ToPublicResponse(Festival festival) => new()
+    {
+        Id = festival.Id,
+        Name = festival.Name,
+        Description = festival.Description,
+        Location = festival.Location,
+        StartDate = festival.StartDate,
+        EndDate = festival.EndDate,
         TimeZone = festival.TimeZone
     };
 
@@ -157,5 +169,14 @@ public class FestivalsController(
         {
             return Conflict(ex.Message);
         }
+    }
+
+    [AllowAnonymous]
+    [HttpGet("public")]
+    public async Task<ActionResult<List<PublicFestivalResponse>>> GetPublic()
+    {
+        var festivals = await getPublicFestivalsService.GetPublicAsync();
+
+        return Ok(festivals.Select(ToPublicResponse).ToList());
     }
 }
