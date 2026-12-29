@@ -179,4 +179,15 @@ public class FestivalsController(
 
         return Ok(festivals.Select(ToPublicResponse).ToList());
     }
+
+    [AllowAnonymous]
+    [HttpGet("public/{id:guid}")]
+    public async Task<ActionResult<PublicFestivalResponse>> GetPublicById(Guid id)
+    {
+        var festival = await getPublicFestivalsService.GetPublicByIdAsync(id);
+
+        if(festival is null) return NotFound();
+
+        return Ok(ToPublicResponse(festival));
+    }
 }

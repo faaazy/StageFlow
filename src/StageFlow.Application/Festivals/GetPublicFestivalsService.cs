@@ -8,4 +8,13 @@ public class GetPublicFestivalsService(IFestivalRepository festivalRepository)
     {
         return await festivalRepository.GetOnSaleAsync();
     }
+
+    public async Task<Festival?> GetPublicByIdAsync(Guid id)
+    {
+        var festival = await festivalRepository.GetByIdAsync(id);
+
+        if(festival is null || festival.Status != FestivalStatus.OnSale) return null;
+
+        return festival;
+    }
 }
