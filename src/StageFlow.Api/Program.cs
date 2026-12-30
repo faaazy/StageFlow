@@ -119,6 +119,7 @@ builder.Services.AddScoped<GetArtistsService>();
 builder.Services.AddScoped<ITicketTypeRepository, TicketTypeRepository>();
 builder.Services.AddScoped<CreateTicketTypeService>();
 builder.Services.AddScoped<GetTicketTypesService>();
+builder.Services.AddScoped<GetPublicTicketTypesService>();
 
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<CreateOrderService>();

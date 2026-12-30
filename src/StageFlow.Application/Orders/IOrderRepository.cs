@@ -13,4 +13,9 @@ public interface IOrderRepository
     Task UpdateAsync(Order order);
 
     Task<List<Order>> GetByUserAsync(Guid userId);
+
+    Task<Dictionary<Guid, int>> GetReservedQuantitiesAsync(
+        IReadOnlyCollection<Guid> ticketTypeIds, 
+        DateTime now
+    );
 }

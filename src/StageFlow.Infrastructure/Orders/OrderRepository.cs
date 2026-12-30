@@ -46,4 +46,18 @@ public class OrderRepository(AppDbContext dbContext): IOrderRepository
             .AsNoTracking()
             .ToListAsync();
     }
+
+    public async Task<Dictionary<Guid, int>> GetReservedQuantitiesAsync(
+        IReadOnlyCollection<Guid> ticketTypeIds, 
+        DateTime now
+    )
+    {
+        return await dbContext.OrderItems
+            .Where(i => ticketTypeIds.Contains(i.TicketTypeId))
+            .Where(i => i.Order.Status == OrderStatus.Confirmed 
+                || (i.Order.Status == OrderStatus.Reserved && i.Order.ExpiresAt > now ))
+            .GroupBy(i => i.TicketTypeId)
+            .Select(g => new {TicketTypeId = g.Key, Quantity =  g.Sum(i => i.Quantity) })
+            .ToDictionaryAsync(x => x.TicketTypeId, x => x.Quantity);
+    }
 }

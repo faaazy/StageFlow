@@ -2,8 +2,10 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using StageFlow.Api.Auth;
 using StageFlow.Api.Contracts.Festivals;
+using StageFlow.Api.Contracts.TicketTypes;
 using StageFlow.Application.Festivals;
 using StageFlow.Application.Festivals.Exceptions;
+using StageFlow.Application.TicketTypes;
 using StageFlow.Domain.Festival;
 
 namespace StageFlow.Api.Controllers;
@@ -17,7 +19,8 @@ public class FestivalsController(
     UpdateFestivalService updateFestivalService,
     ChangeFestivalStatusService changeStatusService,
     DeleteFestivalService deleteFestivalService,
-    GetPublicFestivalsService getPublicFestivalsService) : ControllerBase
+    GetPublicFestivalsService getPublicFestivalsService,
+    GetPublicTicketTypesService getPublicTicketTypesService) : ControllerBase
 {
     private static FestivalResponse ToResponse(Festival festival) => new()
     {
@@ -42,6 +45,15 @@ public class FestivalsController(
         EndDate = festival.EndDate,
         TimeZone = festival.TimeZone
     };
+
+    private static PublicTicketTypeResponse ToPublicTicketTypeResponse(TicketTypeAvailability item) 
+        => new()
+        {
+            Id = item.TicketType.Id,
+            Name = item.TicketType.Name,
+            Price = item.TicketType.Price,
+            Available = item.Available
+        };
 
     [HttpPost]
     public async Task<ActionResult<FestivalResponse>> Create(CreateFestivalRequest request)
@@ -189,5 +201,22 @@ public class FestivalsController(
         if(festival is null) return NotFound();
 
         return Ok(ToPublicResponse(festival));
+    }
+
+    [AllowAnonymous]
+    [HttpGet("public/{id:guid}/ticket-types")]
+    public async Task<ActionResult<List<PublicTicketTypeResponse>>> GetPublicTicketTypes(Guid id)
+    {
+        try
+        {
+            var ticketTypes = await getPublicTicketTypesService.GetByFestivalAsync(id);
+            var ticketTypesResponse = ticketTypes.Select(ToPublicTicketTypeResponse).ToList();
+
+            return Ok(ticketTypesResponse);
+        }
+        catch (FestivalNotFoundException)
+        {
+            return NotFound();
+        }
     }
 }
