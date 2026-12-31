@@ -10,6 +10,7 @@ import { FestivalsPage } from "../pages/FestivalsPage";
 import { FestivalDetailsPage } from "../pages/FestivalDetailsPage";
 import { ArtistsPage } from "../pages/ArtistsPage";
 import { FestivalSchedulePage } from "../pages/FestivalSchedulePage";
+import { PublicFestivalsPage } from "../pages/PublicFestivalsPage";
 
 export const router = createBrowserRouter([
   {
@@ -19,6 +20,7 @@ export const router = createBrowserRouter([
       { index: true, element: <LandingPage /> },
       { path: "login", element: <LoginPage /> },
       { path: "register", element: <RegisterPage /> },
+      { path: "festivals", element: <PublicFestivalsPage /> },
     ],
   },
   {
