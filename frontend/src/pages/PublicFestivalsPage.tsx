@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { getPublicFestivals } from "../api/publicFestivalsApi";
 import { StatusAlert } from "../components/StatusAlert";
+import { Link } from "react-router-dom";
 
 export function PublicFestivalsPage() {
   const { data, error, isError, isPending } = useQuery({
@@ -30,7 +31,9 @@ export function PublicFestivalsPage() {
         <ul className="divide-y divide-border rounded-[6px] border border-border bg-surface">
           {data.map((festival) => (
             <li key={festival.id} className="px-5 py-4">
-              <h2 className="font-semibold text-text">{festival.name}</h2>
+              <h2 className="font-semibold text-text">
+                <Link to={`/festivals/${festival.id}`}>{festival.name}</Link>
+              </h2>
               <p className="text-[14px] text-muted">
                 {festival.location} ·{" "}
                 {new Date(festival.startDate).toLocaleDateString("en-GB", {

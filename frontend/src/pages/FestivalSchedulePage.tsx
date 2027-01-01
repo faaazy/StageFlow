@@ -48,7 +48,7 @@ export function FestivalSchedulePage() {
             {!isPending && !isError && data && data.length > 0 && (
               <span className="font-mono text-[13px] text-muted">
                 {data.length}
-                {data.length === 1 ? "performance" : "performances"}
+                {data.length === 1 ? " performance" : " performances"}
               </span>
             )}
           </div>
@@ -111,7 +111,7 @@ export function FestivalSchedulePage() {
                   className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 px-5 py-3 transition-colors hover:bg-[color-mix(in_srgb,var(--text)_6%,var(--surface))] sm:grid-cols-[9rem_minmax(0,1fr)_auto]"
                 >
                   <span className="col-span-2 font-mono text-[14px] tabular-nums text-muted sm:col-span-1">
-                    {formatTime(schedule.startTime, festival?.timeZone)} -
+                    {formatTime(schedule.startTime, festival?.timeZone)} -{" "}
                     {formatTime(schedule.endTime, festival?.timeZone)}
                   </span>
                   <span className="min-w-0 truncate text-[15px] font-semibold text-text">

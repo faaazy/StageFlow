@@ -1,4 +1,5 @@
 import { cleanup, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { getPublicFestivals } from "../api/publicFestivalsApi";
 import { renderWithQueryClient } from "../test/test-utils";
@@ -8,13 +9,24 @@ vi.mock("../api/publicFestivalsApi", () => ({
   getPublicFestivals: vi.fn(),
 }));
 
-afterEach(() => cleanup());
+afterEach(() => {
+  cleanup();
+  vi.clearAllMocks();
+});
+
+function renderPage() {
+  renderWithQueryClient(
+    <MemoryRouter>
+      <PublicFestivalsPage />
+    </MemoryRouter>,
+  );
+}
 
 describe("PublicFestivalsPage", () => {
   test("shows an empty state when nothing is on sale", async () => {
     vi.mocked(getPublicFestivals).mockResolvedValue([]);
 
-    renderWithQueryClient(<PublicFestivalsPage />);
+    renderPage();
 
     expect(
       await screen.findByText("No festivals on sale yet."),
@@ -26,14 +38,14 @@ describe("PublicFestivalsPage", () => {
       new Error("Failed to load festivals"),
     );
 
-    renderWithQueryClient(<PublicFestivalsPage />);
+    renderPage();
 
     expect(
       await screen.findByText("Failed to load festivals"),
     ).toBeInTheDocument();
   });
 
-  test("shows the start date in the festival time zone", async () => {
+  test("links to the festival and shows the date in its time zone", async () => {
     vi.mocked(getPublicFestivals).mockResolvedValue([
       {
         id: "festival-1",
@@ -46,9 +58,11 @@ describe("PublicFestivalsPage", () => {
       },
     ]);
 
-    renderWithQueryClient(<PublicFestivalsPage />);
+    renderPage();
 
-    expect(await screen.findByText("Summer Fest")).toBeInTheDocument();
+    expect(
+      await screen.findByRole("link", { name: "Summer Fest" }),
+    ).toHaveAttribute("href", "/festivals/festival-1");
     expect(screen.getByText(/Tallinn · 02\/07\/2027/)).toBeInTheDocument();
   });
 });

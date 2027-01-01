@@ -8,6 +8,7 @@ import { formatDate } from "../utils/formatTime";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { StagesPanel } from "../components/StagesPanel";
 import { TicketTypesPanel } from "../components/TicketTypesPanel";
+import { FestivalStatusButton } from "../components/FestivalStatusButton";
 
 const skeletonSteps = [0, 1, 2, 3, 4];
 const skeletonDetails = [0, 1, 2, 3];
@@ -85,6 +86,8 @@ export function FestivalDetailsPage() {
         </h1>
         <div className="flex shrink-0 items-center gap-3">
           <FestivalStatusLabel status={data.status} />
+
+          <FestivalStatusButton festival={data} />
 
           <Link
             to="schedule"

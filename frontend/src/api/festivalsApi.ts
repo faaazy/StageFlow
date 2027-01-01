@@ -83,3 +83,23 @@ export async function deleteFestival(id: string): Promise<void> {
 
   if (!res.ok) throw new Error("Failed to delete festival");
 }
+
+export async function changeFestivalStatus(
+  id: string,
+  status: FestivalStatus,
+): Promise<Festival> {
+  const res = await apiFetch(`/festivals/${id}/status`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ status }),
+  });
+
+  if (res.status === 400) {
+    const message: string = await res.json();
+    throw new Error(message);
+  }
+
+  if (!res.ok) throw new Error("Failed to change festival status");
+
+  return res.json();
+}
