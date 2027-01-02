@@ -52,9 +52,8 @@ describe("PublicFestivalPage", () => {
     expect(
       await screen.findByRole("heading", { name: "Summer Fest" }),
     ).toBeInTheDocument();
-    expect(await screen.findByText("7 left")).toBeInTheDocument();
-    expect(screen.getByText("120.00")).toBeInTheDocument();
-    expect(screen.getByText("Sold out")).toBeInTheDocument();
+    expect(await screen.findByText(/120\.00 · 7 left/)).toBeInTheDocument();
+    expect(screen.getByText(/25\.50 · Sold out/)).toBeInTheDocument();
     expect(getPublicFestival).toHaveBeenCalledWith("festival-1");
     expect(getPublicTicketTypes).toHaveBeenCalledWith("festival-1");
   });

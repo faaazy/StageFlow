@@ -5,6 +5,7 @@ import {
   getPublicTicketTypes,
 } from "../api/publicFestivalsApi";
 import { StatusAlert } from "../components/StatusAlert";
+import { TicketPurchase } from "../components/TicketPurchase";
 
 export function PublicFestivalPage() {
   const { festivalId } = useParams();
@@ -68,26 +69,10 @@ export function PublicFestivalPage() {
           )}
 
           {ticketTypeData && ticketTypeData.length > 0 && (
-            <ul className="divide-y divide-border rounded-[6px] border border-border bg-surface">
-              {ticketTypeData.map((ticketType) => (
-                <li
-                  key={ticketType.id}
-                  className="flex justify-between gap-4 px-5 py-4"
-                >
-                  <div>
-                    <h3 className="font-semibold text-text">
-                      {ticketType.name}
-                    </h3>
-                    <p className="text-[14px] text-muted">
-                      {ticketType.available === 0
-                        ? "Sold out"
-                        : `${ticketType.available} left`}
-                    </p>
-                  </div>
-                  <p className="text-text">{ticketType.price.toFixed(2)}</p>
-                </li>
-              ))}
-            </ul>
+            <TicketPurchase
+              festivalId={festivalId!}
+              ticketTypes={ticketTypeData}
+            />
           )}
         </>
       )}
